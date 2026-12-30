@@ -1317,7 +1317,7 @@ function openLesson() {
 // ------------------------------------------------------------------ Library = the archive: Topics · Companies · Documents
 function loadData(name, globalName, then) {                   // big data files load only when the library is opened
   if (window[globalName]) return then();
-  const sc = document.createElement("script"); sc.src = `../game/data/${name}.js?v=41`;
+  const sc = document.createElement("script"); sc.src = `../game/data/${name}.js?v=56`;
   sc.onload = then; sc.onerror = () => toast(`${name}.js missing: run tools/build_scenes.py and tools/build_archive.py`);
   document.body.appendChild(sc);
 }
@@ -1350,7 +1350,7 @@ function drawLibrary() {
   const tabs = { topics: "Topics", companies: "Companies", docs: "Documents" };
   const r1m = Object.keys(LIBRARY.meetings).filter((x) => LIBRARY.meetings[x].wg === "RAN1").sort((a, b) => mtgNum(a) - mtgNum(b));
   const sub = L.wg === "RAN1"
-    ? `RAN1 6G initial access and mobility (agenda 10.5.1): Chair Notes, feature lead summaries and TDocs of ${[...new Set([...((window.ARCHIVE_RAN1 || {}).meetings || []), ...r1m])].sort((a, b) => mtgNum(a) - mtgNum(b)).map((x) => x.replace("RAN1", "")).join(", ") || "no meeting yet"}. Topic and company pages grow as the TDocs are read.`
+    ? `RAN1 6G initial access and mobility (agenda 10.5.1) and sensing (ISAC, agenda 10.8): Chair Notes, feature lead summaries and TDocs of ${[...new Set([...((window.ARCHIVE_RAN1 || {}).meetings || []), ...r1m])].sort((a, b) => mtgNum(a) - mtgNum(b)).map((x) => x.replace("RAN1", "")).join(", ") || "no meeting yet"}. Topic and company pages grow as the TDocs are read.`
     : `RAN2 6G mobility: Chair Notes, TDocs and curated notes of ${ARCHIVE.meetings.map(short).join(", ")}.`;
   el.innerHTML = `<div class="cn-box lb-box${L.full ? " lb-full" : ""}">
     <div class="lb-head"><div class="lb-row"><div class="lb-name">Library</div>
