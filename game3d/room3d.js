@@ -1317,7 +1317,7 @@ function openLesson() {
 // ------------------------------------------------------------------ Library = the archive: Topics · Companies · Documents
 function loadData(name, globalName, then) {                   // big data files load only when the library is opened
   if (window[globalName]) return then();
-  const sc = document.createElement("script"); sc.src = `../game/data/${name}.js?v=56`;
+  const sc = document.createElement("script"); sc.src = `../game/data/${name}.js?v=57`;
   sc.onload = then; sc.onerror = () => toast(`${name}.js missing: run tools/build_scenes.py and tools/build_archive.py`);
   document.body.appendChild(sc);
 }
